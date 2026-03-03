@@ -1,0 +1,14 @@
+{
+  "statuses": [
+    {
+      "id": "444555666",
+      "content": "<p>Search result about <em>climate change</em>.</p>",
+      "account": {"username": "searcher1"}
+    },
+    {
+      "id": "444555667",
+      "content": "<p>Another search result.</p>",
+      "account": {"username": "searcher2"}
+    }
+  ]
+}

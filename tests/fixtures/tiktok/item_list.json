@@ -1,0 +1,28 @@
+{
+  "itemList": [
+    {
+      "id": "7300000000000001",
+      "desc": "Climate change video #fyp",
+      "createTime": "1704067200",
+      "music": {"id": "100", "title": "Original Sound"},
+      "author": {"uniqueId": "user1"},
+      "stats": {"diggCount": 1000}
+    },
+    {
+      "id": "7300000000000002",
+      "desc": "Another TikTok #climate",
+      "createTime": "1704153600",
+      "music": {"id": "101", "title": "Trending Sound"},
+      "author": {"uniqueId": "user2"},
+      "stats": {"diggCount": 500}
+    },
+    {
+      "id": "7300000000000003",
+      "desc": "Live stream",
+      "createTime": "1704240000",
+      "music": {"id": "102", "title": "Live"},
+      "author": {"uniqueId": "user3"},
+      "liveRoomInfo": {"liveRoomId": "999"}
+    }
+  ]
+}

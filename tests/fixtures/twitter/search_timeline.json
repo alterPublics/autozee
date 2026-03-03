@@ -1,0 +1,93 @@
+{
+  "data": {
+    "search_by_raw_query": {
+      "search_timeline": {
+        "timeline": {
+          "instructions": [
+            {
+              "type": "TimelineAddEntries",
+              "entries": [
+                {
+                  "entryId": "tweet-1750000000000001",
+                  "content": {
+                    "entryType": "TimelineTimelineItem",
+                    "itemContent": {
+                      "itemType": "TimelineTweet",
+                      "__typename": "TimelineTweet",
+                      "tweet_results": {
+                        "result": {
+                          "__typename": "Tweet",
+                          "rest_id": "1750000000000001",
+                          "core": {
+                            "user_results": {
+                              "result": {
+                                "legacy": {"screen_name": "researcher1"}
+                              }
+                            }
+                          },
+                          "legacy": {
+                            "id_str": "1750000000000001",
+                            "full_text": "Climate research shows concerning trends #science",
+                            "created_at": "Wed Jan 01 12:00:00 +0000 2025",
+                            "user_id_str": "900001"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "entryId": "tweet-1750000000000002",
+                  "content": {
+                    "entryType": "TimelineTimelineItem",
+                    "itemContent": {
+                      "itemType": "TimelineTweet",
+                      "__typename": "TimelineTweet",
+                      "tweet_results": {
+                        "result": {
+                          "__typename": "Tweet",
+                          "rest_id": "1750000000000002",
+                          "legacy": {
+                            "id_str": "1750000000000002",
+                            "full_text": "New report on emissions",
+                            "created_at": "Thu Jan 02 14:30:00 +0000 2025",
+                            "user_id_str": "900002"
+                          }
+                        }
+                      },
+                      "promotedMetadata": {"advertiser_results": {}}
+                    }
+                  }
+                },
+                {
+                  "entryId": "cursor-top-abc",
+                  "content": {
+                    "entryType": "TimelineTimelineItem",
+                    "itemContent": {
+                      "itemType": "TimelineTimelineCursor",
+                      "value": "cursor-value"
+                    }
+                  }
+                },
+                {
+                  "entryId": "tweet-unavailable-999",
+                  "content": {
+                    "entryType": "TimelineTimelineItem",
+                    "itemContent": {
+                      "itemType": "TimelineTweet",
+                      "tweet_results": {
+                        "result": {
+                          "__typename": "TweetUnavailable"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

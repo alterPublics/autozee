@@ -1,0 +1,38 @@
+services:
+  redis:
+    image: redis:7-alpine
+    command: redis-server --requirepass ${REDIS_PASSWORD:-changeme}
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-changeme}", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build: .
+    command: uvicorn autozee.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "127.0.0.1:8022:8000"
+    volumes:
+      - ./data:/app/data
+    env_file: .env
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  worker:
+    build: .
+    command: celery -A autozee.celery_app:celery worker --loglevel=info
+    volumes:
+      - ./data:/app/data
+    env_file: .env
+    depends_on:
+      redis:
+        condition: service_healthy

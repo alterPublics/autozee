@@ -1,0 +1,33 @@
+{
+  "globalObjects": {
+    "tweets": {
+      "8800000001": {
+        "id_str": "8800000001",
+        "full_text": "Legacy adaptive tweet about policy",
+        "created_at": "Fri Jan 03 08:00:00 +0000 2025",
+        "user_id_str": "user_legacy_1"
+      },
+      "8800000002": {
+        "id_str": "8800000002",
+        "full_text": "Another legacy tweet",
+        "created_at": "Sat Jan 04 10:00:00 +0000 2025",
+        "user_id_str": "user_legacy_2"
+      }
+    },
+    "users": {
+      "user_legacy_1": {"screen_name": "legacyuser1", "id_str": "user_legacy_1"},
+      "user_legacy_2": {"screen_name": "legacyuser2", "id_str": "user_legacy_2"}
+    }
+  },
+  "timeline": {
+    "instructions": [
+      {
+        "entries": [
+          {"entryId": "tweet-8800000001", "content": {}},
+          {"entryId": "sq-I-t-8800000002", "content": {}},
+          {"entryId": "cursor-bottom-xyz", "content": {}}
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "data": {
+    "*elements": [
+      "urn:li:fs_updateV2:(urn:li:activity:7100000000000001,AGGREGATED_FEED)",
+      "urn:li:fs_updateV2:(urn:li:activity:7100000000000002,AGGREGATED_FEED)",
+      "urn:li:fs_updateV2:(urn:li:activity:jobpost123,AGGREGATED_FEED)"
+    ]
+  },
+  "included": [
+    {
+      "entityUrn": "urn:li:fs_updateV2:(urn:li:activity:7100000000000001,AGGREGATED_FEED)",
+      "commentary": {"text": {"text": "Interesting article about AI"}},
+      "*actor": "urn:li:member:12345"
+    },
+    {
+      "entityUrn": "urn:li:fs_updateV2:(urn:li:activity:7100000000000002,AGGREGATED_FEED)",
+      "commentary": {"text": {"text": "Great insights on climate tech"}},
+      "*actor": "urn:li:member:67890"
+    },
+    {
+      "entityUrn": "urn:li:member:12345",
+      "firstName": "Jane",
+      "lastName": "Doe"
+    },
+    {
+      "entityUrn": "urn:li:member:67890",
+      "firstName": "John",
+      "lastName": "Smith"
+    }
+  ]
+}

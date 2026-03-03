@@ -1,0 +1,29 @@
+{
+  "s": [
+    {
+      "i": "111222333",
+      "c": "<p>This is a <b>test post</b> about climate.</p>",
+      "ai": "author1",
+      "pci": "card1",
+      "mai": ["media1", "media2"]
+    },
+    {
+      "i": "111222334",
+      "c": "<p>Another post with <a href='#'>link</a>.</p>",
+      "ai": "author2",
+      "pci": null,
+      "mai": null
+    }
+  ],
+  "a": [
+    {"i": "author1", "un": "testuser1", "nt": "<p>Bio with <b>HTML</b></p>"},
+    {"i": "author2", "un": "testuser2", "nt": null}
+  ],
+  "pc": [
+    {"id": "card1", "url": "https://example.com", "title": "Example"}
+  ],
+  "ma": [
+    {"i": "media1", "type": "image", "url": "https://gab.com/media/1.jpg"},
+    {"i": "media2", "type": "image", "url": "https://gab.com/media/2.jpg"}
+  ]
+}

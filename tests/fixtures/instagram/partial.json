@@ -1,0 +1,12 @@
+{
+  "items": [
+    {
+      "media": {
+        "id": "5500000000000001",
+        "media_type": 1,
+        "user": {"username": "partial_user", "pk": "200001"},
+        "taken_at": 1704067200
+      }
+    }
+  ]
+}

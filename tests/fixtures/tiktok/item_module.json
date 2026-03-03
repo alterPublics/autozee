@@ -1,0 +1,18 @@
+{
+  "ItemModule": {
+    "7300000000000010": {
+      "id": "7300000000000010",
+      "desc": "SIGI_STATE video about nature",
+      "createTime": "1704067200",
+      "music": {"id": "200", "title": "Nature Sound"},
+      "author": {"uniqueId": "natureuser"}
+    },
+    "7300000000000011": {
+      "id": "7300000000000011",
+      "desc": "Another SIGI video",
+      "createTime": "1704153600",
+      "music": {"id": "201", "title": "Pop Song"},
+      "author": {"uniqueId": "popuser"}
+    }
+  }
+}

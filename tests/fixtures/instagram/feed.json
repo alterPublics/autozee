@@ -1,0 +1,67 @@
+{
+  "xdt_api__v1__feed__timeline__connection": {
+    "edges": [
+      {
+        "node": {
+          "media": {
+            "id": "3300000000000001",
+            "media_type": 1,
+            "caption": {"text": "Beautiful sunset #nature"},
+            "user": {"username": "photographer1", "pk": "100001"},
+            "taken_at": 1704067200,
+            "video_versions": null,
+            "image_versions2": {"candidates": [{"url": "https://instagram.com/img1.jpg"}]}
+          }
+        }
+      },
+      {
+        "node": {
+          "media": {
+            "id": "3300000000000002",
+            "media_type": 2,
+            "caption": {"text": "Dance video #reels"},
+            "user": {"username": "dancer1", "pk": "100002"},
+            "taken_at": 1704153600,
+            "video_versions": [{"url": "https://instagram.com/vid1.mp4"}]
+          }
+        }
+      },
+      {
+        "node": {
+          "media": null,
+          "explore_story": {
+            "media": {
+              "id": "3300000000000003",
+              "media_type": 1,
+              "caption": {"text": "Suggested post"},
+              "user": {"username": "suggest1", "pk": "100003"},
+              "taken_at": 1704240000
+            }
+          }
+        }
+      },
+      {
+        "node": {
+          "media": {
+            "id": "3300000000000004",
+            "media_type": 1,
+            "user": {"username": "aduser", "pk": "100004"},
+            "taken_at": 1704326400,
+            "product_type": "ad",
+            "link": "https://www.facebook.com/ads/something"
+          }
+        }
+      },
+      {
+        "node": {
+          "media": {
+            "id": "3300000000000005",
+            "media_type": 1,
+            "user": null,
+            "taken_at": 1704412800
+          }
+        }
+      }
+    ]
+  }
+}
