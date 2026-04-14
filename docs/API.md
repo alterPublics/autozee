@@ -92,7 +92,9 @@ Submit a new scrape job. The job is dispatched to a background worker immediatel
 | `start_datetime` | ISO 8601 | no | `null` | Only keep items created after this time |
 | `end_datetime` | ISO 8601 | no | `null` | Only keep items created before this time |
 | `credentials` | object | yes | — | Platform login credentials (see below) |
+| `language` | string | no | `null` | ISO 639-1 language code (e.g. `"da"` for Danish). Currently supported on **Twitter only** — appends `lang:` operator to the search query. Ignored on other platforms. |
 | `max_items` | integer | no | `500` | Stop scrolling after this many items (1–10,000) |
+| `collect_mode` | string | no | `"posts"` | One of: `"posts"`, `"comments"`, `"both"`. Controls what type of content to collect. Currently only **LinkedIn** acts on `"comments"` and `"both"` — other platforms accept the value but collect posts only. |
 
 **Credentials object:**
 
@@ -115,7 +117,8 @@ curl -X POST http://localhost:8022/api/scrape \
     "start_datetime": "2025-01-01T00:00:00Z",
     "end_datetime": "2025-03-01T00:00:00Z",
     "credentials": {"username": "myuser", "password": "mypass"},
-    "max_items": 500
+    "max_items": 500,
+    "collect_mode": "posts"
   }'
 ```
 
@@ -129,6 +132,7 @@ curl -X POST http://localhost:8022/api/scrape \
   "start_datetime": "2025-01-01T00:00:00Z",
   "end_datetime": "2025-03-01T00:00:00Z",
   "status": "pending",
+  "collect_mode": "posts",
   "celery_task_id": "abc123-...",
   "items_collected": 0,
   "error_message": null,
@@ -213,6 +217,7 @@ curl -H "X-API-Key: $API_KEY" "http://localhost:8022/api/scrape/a1b2c3d4e5f6/res
       "platform": "twitter",
       "data": { ... },
       "source_url": "https://x.com/i/api/graphql/.../SearchTimeline?...",
+      "item_type": "post",
       "collected_at": "2025-03-03T12:02:15Z",
       "is_partial": false
     }
@@ -232,6 +237,7 @@ Each item in the `items` array contains:
 | `platform` | string | Platform name |
 | `data` | object | **Full raw API data** — the complete JSON object as returned by the platform's internal API. Structure varies by platform (see [Platform Data Reference](#platform-data-reference) below) |
 | `source_url` | string | The internal API URL that the data was intercepted from |
+| `item_type` | string | `"post"` or `"comment"` — indicates the type of collected item |
 | `collected_at` | ISO 8601 | When the item was captured |
 | `is_partial` | boolean | `true` if the item is missing some fields (Instagram only — see below) |
 
@@ -512,6 +518,29 @@ Below is a reference for the key fields you will find in each platform's data.
 
 **Items excluded:** Non-activity URNs (job postings, ads, settings, typeahead suggestions). Only posts matching `urn:li:activity:...` are kept.
 
+**Comments** (`collect_mode: "comments"` or `"both"`):
+
+When comment collection is enabled, Autozee opens the comment section on each post and captures comment API responses from `voyagerSocialDashComments` endpoints. Comments have `item_type: "comment"` and use this structure:
+
+```json
+{
+  "id": "urn:li:comment:(activity:7100000000000001,7100000000000002)",
+  "$type": "com.linkedin.voyager.dash.social.Comment",
+  "entityUrn": "urn:li:comment:(activity:7100000000000001,7100000000000002)",
+  "createdAt": 1704067200000,
+  "commentary": {
+    "text": "Great insights on this topic!"
+  },
+  "*commenter": {
+    "entityUrn": "urn:li:member:12345",
+    "firstName": "John",
+    "lastName": "Smith"
+  }
+}
+```
+
+**Comment timestamp:** `createdAt` is epoch milliseconds.
+
 ---
 
 ### Gab
@@ -591,6 +620,20 @@ Below is a reference for the key fields you will find in each platform's data.
 | **Gab** | No | Post-hoc filter on `created_at` |
 
 Post-hoc filtering means Autozee collects all items the platform returns, then removes items outside the date range before saving to the database. This means `items_collected` in the job status reflects the filtered count.
+
+---
+
+## Comment Collection (`collect_mode`)
+
+| Platform | `"posts"` | `"comments"` | `"both"` |
+|----------|-----------|--------------|----------|
+| **LinkedIn** | Posts only (default) | Scrolls to load posts, then opens comment sections | Posts + comments |
+| **X/Twitter** | Posts only | Accepted, ignored (posts only) | Accepted, ignored (posts only) |
+| **TikTok** | Posts only | Accepted, ignored (posts only) | Accepted, ignored (posts only) |
+| **Instagram** | Posts only | Accepted, ignored (posts only) | Accepted, ignored (posts only) |
+| **Gab** | Posts only | Accepted, ignored (posts only) | Accepted, ignored (posts only) |
+
+Items collected as comments have `item_type: "comment"` in the results; posts have `item_type: "post"`.
 
 ---
 

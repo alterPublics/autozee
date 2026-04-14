@@ -42,6 +42,13 @@ def test_extract_linkedin_timestamp():
     assert ts == datetime(2024, 1, 1, 0, 0, tzinfo=timezone.utc)
 
 
+def test_extract_linkedin_comment_timestamp():
+    """LinkedIn comments use createdAt (epoch ms)."""
+    item = {"createdAt": 1704067200000}
+    ts = _extract_timestamp(item, "linkedin")
+    assert ts == datetime(2024, 1, 1, 0, 0, tzinfo=timezone.utc)
+
+
 def test_extract_no_timestamp():
     item = {"some_field": "no timestamp here"}
     ts = _extract_timestamp(item, "unknown")

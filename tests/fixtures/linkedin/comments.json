@@ -1,0 +1,62 @@
+{
+  "data": {
+    "data": {
+      "voyagerSocialDashComments": {
+        "*elements": [
+          "urn:li:comment:(activity:7100000000000001,7200000000000001)",
+          "urn:li:comment:(activity:7100000000000001,7200000000000002)"
+        ]
+      }
+    }
+  },
+  "included": [
+    {
+      "$type": "com.linkedin.voyager.dash.social.Comment",
+      "entityUrn": "urn:li:comment:(activity:7100000000000001,7200000000000001)",
+      "createdAt": 1704067200000,
+      "commentary": {
+        "text": "Great insights on this topic!"
+      },
+      "*commenter": "urn:li:member:99001"
+    },
+    {
+      "$type": "com.linkedin.voyager.dash.social.Comment",
+      "entityUrn": "urn:li:comment:(activity:7100000000000001,7200000000000002)",
+      "createdAt": 1704153600000,
+      "commentary": {
+        "text": "Thanks for sharing this research."
+      },
+      "*commenter": "urn:li:member:99002",
+      "*socialDetail": "urn:li:socialDetail:comment:7200000000000002"
+    },
+    {
+      "$type": "com.linkedin.voyager.dash.identity.profile.Profile",
+      "entityUrn": "urn:li:member:99001",
+      "firstName": "Alice",
+      "lastName": "Researcher",
+      "headline": "Data Scientist"
+    },
+    {
+      "$type": "com.linkedin.voyager.dash.identity.profile.Profile",
+      "entityUrn": "urn:li:member:99002",
+      "firstName": "Bob",
+      "lastName": "Analyst",
+      "headline": "Research Analyst"
+    },
+    {
+      "$type": "com.linkedin.voyager.dash.social.SocialDetail",
+      "entityUrn": "urn:li:socialDetail:comment:7200000000000002",
+      "totalSocialActivityCounts": {
+        "numLikes": 3,
+        "numReplies": 1
+      }
+    },
+    {
+      "$type": "com.linkedin.voyager.dash.feed.Update",
+      "entityUrn": "urn:li:fs_updateV2:(urn:li:activity:7100000000000001,AGGREGATED_FEED)",
+      "commentary": {
+        "text": {"text": "Original post text"}
+      }
+    }
+  ]
+}

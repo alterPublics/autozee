@@ -206,11 +206,18 @@ class TwitterScraper(BasePlatformScraper):
         end_dt: datetime | None,
         max_items: int,
         collected_items: dict[str, dict],
+        *,
+        language: str | None = None,
+        collect_mode: str = "posts",
+        max_posts: int | None = None,
+        max_comments: int | None = None,
     ) -> None:
         from urllib.parse import quote
 
-        # X/Twitter supports since:/until: operators natively
+        # X/Twitter supports since:/until:/lang: operators natively
         search_query = query
+        if language:
+            search_query += f" lang:{language}"
         if start_dt:
             search_query += f" since:{start_dt.strftime('%Y-%m-%d')}"
         if end_dt:

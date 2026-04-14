@@ -30,6 +30,9 @@ class ScrapeJob(Base):
     items_collected: Mapped[int] = mapped_column(Integer, default=0)
     error_message: Mapped[str | None] = mapped_column(Text)
     max_items: Mapped[int | None] = mapped_column(Integer)
+    max_posts: Mapped[int | None] = mapped_column(Integer)
+    max_comments: Mapped[int | None] = mapped_column(Integer)
+    collect_mode: Mapped[str] = mapped_column(String(20), nullable=False, default="posts")
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=_utcnow
     )
@@ -52,6 +55,7 @@ class ScrapeItem(Base):
     platform: Mapped[str] = mapped_column(String(32), nullable=False)
     data: Mapped[dict] = mapped_column(JSON, nullable=False)
     source_url: Mapped[str | None] = mapped_column(Text)
+    item_type: Mapped[str] = mapped_column(String(20), nullable=False, default="post")
     collected_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=_utcnow
     )

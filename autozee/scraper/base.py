@@ -43,11 +43,22 @@ class BasePlatformScraper(abc.ABC):
         end_dt: datetime | None,
         max_items: int,
         collected_items: dict[str, dict],
+        *,
+        language: str | None = None,
+        collect_mode: str = "posts",
+        max_posts: int | None = None,
+        max_comments: int | None = None,
     ) -> None:
         """Navigate to search, scroll to trigger API calls.
 
         *collected_items* is the interceptor's item dict — the method can
         check ``len(collected_items)`` to decide when to stop scrolling.
+
+        *language* is an optional ISO 639-1 code (e.g. ``"da"``).
+        Platform scrapers that support language filtering should use it.
+
+        *collect_mode* is one of ``"posts"``, ``"comments"``, or ``"both"``.
+        Only LinkedIn currently acts on this; other platforms accept and ignore it.
         """
         ...
 

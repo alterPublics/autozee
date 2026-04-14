@@ -17,7 +17,11 @@ class ScrapeRequest(BaseModel):
     start_datetime: datetime | None = None
     end_datetime: datetime | None = None
     credentials: Credentials = Field(..., description="Login credentials (must include username and password)")
+    language: str | None = Field(default=None, description="ISO 639-1 language code to filter results (e.g. 'da' for Danish). Currently supported on Twitter only.")
     max_items: int = Field(default=500, ge=1, le=10000)
+    max_posts: int | None = Field(default=None, ge=1, le=10000, description="Max posts to collect. Overrides max_items for posts when set.")
+    max_comments: int | None = Field(default=None, ge=1, le=10000, description="Max comments to collect. Overrides max_items for comments when set.")
+    collect_mode: str = Field(default="posts", pattern="^(posts|comments|both)$")
 
 
 class ScrapeJobResponse(BaseModel):
@@ -27,6 +31,9 @@ class ScrapeJobResponse(BaseModel):
     start_datetime: datetime | None
     end_datetime: datetime | None
     status: str
+    max_posts: int | None = None
+    max_comments: int | None = None
+    collect_mode: str
     celery_task_id: str | None = None
     items_collected: int
     error_message: str | None
@@ -43,6 +50,7 @@ class ScrapeItemResponse(BaseModel):
     platform: str
     data: dict[str, Any]
     source_url: str | None
+    item_type: str
     collected_at: datetime
     is_partial: bool
 

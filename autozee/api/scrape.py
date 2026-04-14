@@ -33,6 +33,9 @@ async def create_scrape_job(
         start_datetime=request.start_datetime,
         end_datetime=request.end_datetime,
         max_items=request.max_items,
+        max_posts=request.max_posts,
+        max_comments=request.max_comments,
+        collect_mode=request.collect_mode,
     )
     db.add(job)
     await db.commit()
@@ -55,6 +58,10 @@ async def create_scrape_job(
         if request.end_datetime
         else None,
         max_items=request.max_items,
+        max_posts=request.max_posts,
+        max_comments=request.max_comments,
+        language=request.language,
+        collect_mode=request.collect_mode,
     )
 
     job.celery_task_id = task.id

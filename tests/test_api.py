@@ -152,3 +152,59 @@ async def test_export_not_found(client, auth_headers):
         "/api/scrape/nonexistent/results/export", headers=auth_headers
     )
     assert resp.status_code == 404
+
+
+async def test_create_job_collect_mode_default(client, auth_headers):
+    """collect_mode should default to 'posts'."""
+    mock_task = MagicMock()
+    mock_task.id = "celery-task-cm1"
+
+    with patch("autozee.tasks.scrape_task.run_scrape.delay", return_value=mock_task):
+        resp = await client.post(
+            "/api/scrape",
+            headers=auth_headers,
+            json={
+                "platform": "linkedin",
+                "query": "test",
+                "credentials": {"username": "u", "password": "p"},
+            },
+        )
+
+    assert resp.status_code == 201
+    assert resp.json()["collect_mode"] == "posts"
+
+
+async def test_create_job_collect_mode_both(client, auth_headers):
+    """collect_mode='both' should be accepted."""
+    mock_task = MagicMock()
+    mock_task.id = "celery-task-cm2"
+
+    with patch("autozee.tasks.scrape_task.run_scrape.delay", return_value=mock_task):
+        resp = await client.post(
+            "/api/scrape",
+            headers=auth_headers,
+            json={
+                "platform": "linkedin",
+                "query": "test",
+                "credentials": {"username": "u", "password": "p"},
+                "collect_mode": "both",
+            },
+        )
+
+    assert resp.status_code == 201
+    assert resp.json()["collect_mode"] == "both"
+
+
+async def test_create_job_collect_mode_invalid(client, auth_headers):
+    """Invalid collect_mode should be rejected."""
+    resp = await client.post(
+        "/api/scrape",
+        headers=auth_headers,
+        json={
+            "platform": "linkedin",
+            "query": "test",
+            "credentials": {"username": "u", "password": "p"},
+            "collect_mode": "replies",
+        },
+    )
+    assert resp.status_code == 422

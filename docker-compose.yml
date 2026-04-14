@@ -3,7 +3,7 @@ services:
     image: redis:7-alpine
     command: redis-server --requirepass ${REDIS_PASSWORD:-changeme}
     ports:
-      - "6379:6379"
+      - "6380:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-changeme}", "ping"]
       interval: 5s
@@ -29,7 +29,9 @@ services:
 
   worker:
     build: .
-    command: celery -A autozee.celery_app:celery worker --loglevel=info
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: ["sh", "-c", "if [ \"$PLAYWRIGHT_HEADLESS\" = \"false\" ] || [ \"$PLAYWRIGHT_HEADLESS\" = \"False\" ]; then xvfb-run --auto-servernum --server-args='-screen 0 1920x1080x24' celery -A autozee.celery_app:celery worker --loglevel=info; else exec celery -A autozee.celery_app:celery worker --loglevel=info; fi"]
     volumes:
       - ./data:/app/data
     env_file: .env

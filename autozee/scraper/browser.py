@@ -19,7 +19,12 @@ async def launch_browser() -> tuple:
         "headless": settings.playwright_headless,
         "args": [
             "--disable-blink-features=AutomationControlled",
+            "--disable-automation",
             "--no-sandbox",
+            "--disable-dev-shm-usage",
+            "--disable-infobars",
+            "--disable-background-networking",
+            "--disable-extensions",
         ],
     }
     if settings.proxy_url:

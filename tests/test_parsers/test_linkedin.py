@@ -74,3 +74,69 @@ def test_handles_html_with_no_code_tags():
         "https://www.linkedin.com/voyager/api/feed/",
     )
     assert items == []
+
+
+def test_parse_comments():
+    """Comment API responses should produce items with _autozee_item_type='comment'."""
+    scraper = LinkedInScraper()
+    body = _load("comments.json")
+    items = scraper.parse_response(
+        body,
+        "https://www.linkedin.com/feed/",
+        "https://www.linkedin.com/voyager/api/graphql?variables=()&queryId=voyagerSocialDashComments.123",
+    )
+
+    assert len(items) == 2
+
+    c1 = items[0]
+    assert c1["id"] == "urn:li:comment:(activity:7100000000000001,7200000000000001)"
+    assert c1["_autozee_item_type"] == "comment"
+    assert c1["commentary"]["text"] == "Great insights on this topic!"
+    assert c1["createdAt"] == 1704067200000
+    # Verify *commenter was resolved
+    commenter = c1.get("*commenter")
+    assert isinstance(commenter, dict)
+    assert commenter["firstName"] == "Alice"
+
+    c2 = items[1]
+    assert c2["id"] == "urn:li:comment:(activity:7100000000000001,7200000000000002)"
+    assert c2["_autozee_item_type"] == "comment"
+    # Verify *socialDetail was resolved
+    social = c2.get("*socialDetail")
+    assert isinstance(social, dict)
+    assert social["totalSocialActivityCounts"]["numLikes"] == 3
+
+
+def test_parse_comments_empty_included():
+    """Comment URL with no Comment-typed objects should return empty list."""
+    scraper = LinkedInScraper()
+    body = json.dumps({
+        "data": {},
+        "included": [
+            {
+                "$type": "com.linkedin.voyager.dash.feed.Update",
+                "entityUrn": "urn:li:update:123",
+            }
+        ],
+    })
+    items = scraper.parse_response(
+        body,
+        "https://www.linkedin.com/feed/",
+        "https://www.linkedin.com/voyager/api/graphql?queryId=voyagerSocialDashComments.456",
+    )
+    assert items == []
+
+
+def test_non_comment_url_skips_comment_parsing():
+    """A regular feed URL should NOT trigger comment parsing even if included has Comment objects."""
+    scraper = LinkedInScraper()
+    body = _load("comments.json")
+    # Use a non-comment source URL
+    items = scraper.parse_response(
+        body,
+        "https://www.linkedin.com/feed/",
+        "https://www.linkedin.com/voyager/api/feed/",
+    )
+    # Should not find activity posts (the fixture's data section has voyagerSocialDashComments structure, not *elements)
+    # So we get 0 post items from the regular path
+    assert all(item.get("_autozee_item_type") != "comment" for item in items)

@@ -101,6 +101,11 @@ class GabScraper(BasePlatformScraper):
         end_dt: datetime | None,
         max_items: int,
         collected_items: dict[str, dict],
+        *,
+        language: str | None = None,
+        collect_mode: str = "posts",
+        max_posts: int | None = None,
+        max_comments: int | None = None,
     ) -> None:
         from urllib.parse import quote
 

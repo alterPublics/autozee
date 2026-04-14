@@ -30,7 +30,14 @@ class ResponseInterceptor:
 
     async def _on_response(self, response: Response) -> None:
         """Handle every HTTP response the browser receives."""
+        source_url = response.url
         content_type = response.headers.get("content-type", "")
+
+        # Log LinkedIn API calls for debugging
+        source_lower = source_url.lower()
+        if "voyager" in source_lower or "graphql" in source_lower:
+            logger.info("LinkedIn API call: %s (ct=%s, status=%d)",
+                       source_url[:200], content_type[:50], response.status)
 
         # Only process JSON and HTML responses
         if not any(
@@ -47,7 +54,6 @@ class ResponseInterceptor:
         if not body:
             return
 
-        source_url = response.url
         page_url = response.request.frame.url if response.request.frame else ""
 
         try:
@@ -55,6 +61,12 @@ class ResponseInterceptor:
         except Exception:
             logger.debug("Parser error for %s", source_url, exc_info=True)
             return
+
+        if parsed:
+            logger.info(
+                "Interceptor parsed %d item(s) from %s (total: %d)",
+                len(parsed), source_url[:120], len(self.items),
+            )
 
         for item in parsed:
             item_id = self.scraper.get_item_id(item)

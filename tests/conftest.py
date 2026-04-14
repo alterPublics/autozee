@@ -1,4 +1,5 @@
 import pytest
+from cryptography.fernet import Fernet
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
@@ -8,6 +9,12 @@ from autozee.main import app
 
 TEST_DB_URL = "sqlite+aiosqlite://"  # in-memory
 TEST_API_KEY = settings.api_key  # use whatever key was generated at import time
+
+# Ensure a valid Fernet key is set for tests
+settings.credential_encryption_key = Fernet.generate_key().decode()
+# Reset cached fernet so it uses the test key
+import autozee.crypto as _crypto
+_crypto._fernet = None
 
 engine = create_async_engine(TEST_DB_URL, echo=False)
 test_session = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
